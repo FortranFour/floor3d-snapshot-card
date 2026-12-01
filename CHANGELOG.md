@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.3 — 2026-12-01
+
+- Desktop full-height side-by-side layouts: the legend and Labels button now follow the map immediately instead of staying at the bottom of the viewport. The map still shrinks to fit short windows and reserves space for the legend and room chips. Touch-only tablet layouts are unchanged.
+
 ## 0.13.2 — 2026-12-01
 
 - Full-height side-by-side layouts now top-align the map and room tiles on desktop browsers with a fine pointer and hover support. Touch-only kiosks retain their existing centered map layout and fit.
