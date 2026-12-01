@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.2 — 2026-12-01
+
+- Full-height side-by-side layouts now top-align the map and room tiles on desktop browsers with a fine pointer and hover support. Touch-only kiosks retain their existing centered map layout and fit.
+
 ## 0.13.1 — 2026-11-09
 
 - Color swatches: only one is ever marked as the current color. Tapping Yellow could mark Orange as well (and Orange, Red): the two hues are 22° apart, a bulb reports back a hue a few degrees off the one it was sent, and each swatch on its own counted anything within 22° as a match. The card now marks the nearest swatch only. This was display only; the bulb was always sent the one color tapped.
