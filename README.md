@@ -82,6 +82,16 @@ A light that is on can show up to three controls: a **brightness** slider, a **w
   controls: [brightness, white]   # [] for on/off only; omit to follow the card
 ```
 
+## Tabs
+
+Turn on *Display → Property / Rooms / Comfort tabs* (`tabs: true`) for a tab bar under the title:
+
+- **Property**: the map and the selected room's controls, as without tabs.
+- **Rooms**: a button for every room, showing how many lights are on, beside the selected room's controls. Rooms with the same `group` (say *House*, *Garage*, *Outside*) are listed together under that heading.
+- **Comfort**: every thermostat on the card in one place, with the same guest-mode limits as in its room. The tab appears only when the card has a thermostat.
+
+`tabs` can also be a list, such as `[property, comfort]`, to show only some tabs. `default_tab` picks the tab the card opens on.
+
 ## Text and picture panels
 
 A floor3d card often shows sensor values and pictures on flat panels in the model (`type3d: text` and `type3d: image`). In a static snapshot those are blank frames, so the card hides them: *Find floor3d cards* records, per model, the objects the card binds as text or pictures, and the render hides each one (resolved as floor3d does, by the first object of that name) together with unused spares beside it, i.e. flat objects of the same size and name family, such as the empty slots in a stack of label frames. Untick *Hide the floor3d card's text and picture panels* in the Snapshot section to keep them. *Hide objects matching* (Advanced) still hides anything else by name, in every model.
@@ -150,6 +160,7 @@ rooms:
   - id: kitchen
     name: Kitchen
     icon: mdi:countertop-outline
+    group: House           # optional: heading for this room on the Rooms tab
     floors: [{ model: 0, object: room_0_1 }]
     entities:
       - entity: light.kitchen_island
@@ -173,6 +184,8 @@ rooms:
 default_room: kitchen
 layout: auto               # auto | side | stacked
 room_list: ""              # "" (rooms the map can't show) | always | never
+tabs: true                 # Property / Rooms / Comfort tabs (default off); or a list, e.g. [property, comfort]
+default_tab: property      # property | rooms | comfort
 height: 100dvh             # optional; a CSS length (or a number of pixels). See "Filling the screen"
 indoor_entity: sensor.hall_temperature   # or a climate entity (its current temperature)
 weather_entity: weather.home
@@ -191,6 +204,7 @@ white_slider: true
 color_swatches: false      # default: off in guest mode, on otherwise
 guest_mode: true
 guest_mode_entity: input_boolean.guest_mode   # guest mode follows this switch (falls back to guest_mode)
+guest_toggle: true         # show administrators the Guest mode chip (default on); false hides it for everyone
 max_volume: 0.6
 temperature_range: [64, 78]  # thermostat setpoints guests may choose
 guest_thermostat: setpoint_power   # setpoint_power (default) | setpoint | full | view
@@ -247,7 +261,7 @@ Images go to Home Assistant's built-in image store (`/api/image/upload`, served 
 
 ## Guest mode switch
 
-Guest mode can follow a Home Assistant switch instead of a fixed setting. In *Display*, press **Create a Guest mode switch**: the editor creates the toggle helper `input_boolean.guest_mode` (in the card's current state, so nothing changes for guests) and points the card at it. Any toggle helper or switch can be picked instead. From then on, turn guest mode on or off from anywhere in Home Assistant: another dashboard, an automation (when a guest's phone arrives, on a calendar booking), a schedule or a voice assistant. Administrators also get a *Guest mode* chip beside the card's title that flips it; other users don't see that chip. If the switch is unavailable, the card falls back to its own *Guest mode* setting, which is on by default.
+Guest mode can follow a Home Assistant switch instead of a fixed setting. In *Display*, press **Create a Guest mode switch**: the editor creates the toggle helper `input_boolean.guest_mode` (in the card's current state, so nothing changes for guests) and points the card at it. Any toggle helper or switch can be picked instead. From then on, turn guest mode on or off from anywhere in Home Assistant: another dashboard, an automation (when a guest's phone arrives, on a calendar booking), a schedule or a voice assistant. Administrators also get a *Guest mode* chip beside the card's title that flips it; other users don't see that chip. To keep the chip off a dashboard (a wall tablet signed in as an administrator, say), clear *Show the Guest mode chip* (`guest_toggle: false`); guest mode still follows the switch. If the switch is unavailable, the card falls back to its own *Guest mode* setting, which is on by default.
 
 The switch is an ordinary entity, so don't put it on a dashboard your guests use, and give guests a non-administrator account (see below).
 

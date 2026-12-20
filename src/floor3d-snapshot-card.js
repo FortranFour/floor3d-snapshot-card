@@ -21,6 +21,8 @@ const DEFAULT_ICONS = { light: "mdi:lightbulb-outline", switch: "mdi:toggle-swit
 const SENSITIVE_COVERS = new Set(["garage", "gate", "door"]);
 // thermostat modes: [label, icon]; "off" is the tile's power switch
 const HVAC = { heat_cool: ["Heat/Cool", "mdi:sun-snowflake-variant"], auto: ["Auto", "mdi:thermostat-auto"], heat: ["Heat", "mdi:fire"], cool: ["Cool", "mdi:snowflake"], dry: ["Dry", "mdi:water-percent"], fan_only: ["Fan", "mdi:fan"], off: ["Off", "mdi:power"] };
+// view tabs: [label, icon]
+const TABS = { property: ["Property", "mdi:home-map-marker"], rooms: ["Rooms", "mdi:view-grid-outline"], comfort: ["Comfort", "mdi:thermostat"] };
 const GUEST_THERMOSTAT = ["full", "setpoint_power", "setpoint", "view"];
 // remote keys for channel and info, by the remote entity's integration (overridable per tile)
 const REMOTE_KEYS = { samsungtv: { channel_up: "KEY_CHUP", channel_down: "KEY_CHDOWN", info: "KEY_INFO" }, androidtv_remote: { channel_up: "CHANNEL_UP", channel_down: "CHANNEL_DOWN", info: "INFO" } };
@@ -64,6 +66,9 @@ ha-card{padding:16px;color:var(--f3s-ink);overflow:hidden}
 .tile{container-type:inline-size}.extra{padding:0 12px 12px}.ctl{margin-top:2px}.ctl-l{display:block;font-size:11px;color:var(--f3s-muted);margin:2px 0 -2px}.range.warmth{accent-color:#e9a65a}.wheel{position:relative;width:136px;height:136px;margin:4px auto 0}.swatch-b{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:1px solid rgba(0,0,0,.14);background:var(--sw);padding:0}.swatch-b[aria-pressed=true]{box-shadow:0 0 0 2px var(--f3s-surface),0 0 0 4px var(--f3s-blue)}.range{display:block;width:100%;height:30px;margin:0;accent-color:var(--f3s-blue);touch-action:pan-x}.seg{display:flex;gap:5px}.seg button{flex:1;min-height:38px;border:1px solid var(--f3s-line);border-radius:10px;background:transparent;color:var(--f3s-muted);font-size:12px}.seg button[aria-pressed=true]{color:var(--f3s-blue);border-color:rgba(var(--rgb-primary-color,3,169,244),.5);background:rgba(var(--rgb-primary-color,3,169,244),.07)}.seg.wrap{flex-wrap:wrap}.seg button{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ctl .temp{margin-top:5px}.seg button ha-icon{width:19px;height:19px}.seg+.ctl,.ctl+.seg,.seg+.range,.minfo+.vol,.vol+.seg,.seg+.msel,.vol+.msel,.ctl+.ctl{margin-top:8px}.vol{display:flex;align-items:center;gap:8px}.vol .range{flex:1;min-width:0}.vol .seg{flex:1}.mbtn{flex:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--f3s-line);border-radius:10px;background:transparent;color:var(--f3s-muted)}.mbtn ha-icon{width:19px;height:19px}.mbtn[aria-pressed=true]{color:var(--f3s-blue);border-color:rgba(var(--rgb-primary-color,3,169,244),.5);background:rgba(var(--rgb-primary-color,3,169,244),.07)}.msel{display:block;width:100%;min-height:38px;padding:0 10px;border:1px solid var(--f3s-line);border-radius:10px;background:transparent;color:var(--f3s-ink);font:inherit;font-size:13px}.msel option{color:#233246;background:#fff}.minfo{margin:-4px 0 8px;color:var(--f3s-muted);font-size:12px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tstate.warn{color:#c0392b}.temp{display:flex;align-items:center;gap:10px;justify-content:space-between}.temp .val{font-size:20px}.step{width:42px;height:40px;border:1px solid var(--f3s-line);border-radius:11px;background:rgba(var(--rgb-primary-color,3,169,244),.05);color:var(--f3s-blue);font-size:22px}
 @container (max-width:205px){.row{gap:7px;padding:12px 9px}.ticon{width:32px;height:32px;border-radius:10px}.ticon ha-icon{width:20px;height:20px}.tname{font-size:13.5px}.extra{padding:0 9px 12px}}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.quiet{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--f3s-line);border-radius:11px;background:transparent;color:var(--f3s-muted);font-size:12px}.quiet ha-icon{width:17px;height:17px}.hint{color:var(--f3s-muted);font-size:11px}
+.tabs{display:flex;gap:6px;max-width:500px;margin:0 0 14px;padding:5px;border-radius:15px;background:rgba(var(--rgb-primary-text-color,33,33,33),.045)}.tab{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:0 6px;border:0;border-radius:11px;background:transparent;color:var(--f3s-muted);font-size:15px;font-weight:500;white-space:nowrap}.tab[aria-selected=true]{background:var(--f3s-surface);color:var(--f3s-blue);box-shadow:0 1px 3px rgba(0,0,0,.08)}.tab ha-icon{width:21px;height:21px}:host(.narrow) .tabs{max-width:none}:host(.narrow) .tab{gap:5px;font-size:14px}:host(.fill) .tabs{flex:none}
+.rpanel h3{margin:0 0 3px;font-size:18px;font-weight:500}.rpanel>p{margin:0 0 12px;color:var(--f3s-muted);font-size:13px}.rgroup+.rgroup{margin-top:14px}.glabel{margin:0 2px 7px;color:var(--f3s-muted);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px}.rbtn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:92px;padding:12px;border:1px solid var(--f3s-line);border-radius:14px;background:transparent;color:var(--f3s-ink);text-align:left}.rbtn ha-icon{color:var(--f3s-muted)}.rbtn[aria-pressed=true]{border-color:rgba(var(--rgb-primary-color,3,169,244),.6);background:rgba(var(--rgb-primary-color,3,169,244),.08)}.rbtn[aria-pressed=true] ha-icon{color:var(--f3s-blue)}.rname{font-size:14px;font-weight:500;line-height:1.3}.rcount{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;color:var(--f3s-muted);font-size:12px}.rcount:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--f3s-amber)}:host(.narrow) .rpanel{padding:11px}:host(.narrow) .rpanel>h3,:host(.narrow) .rpanel>p{display:none}
+.comfort .tiles{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}:host(.fill) .comfort{flex:1 1 auto;min-height:0;overflow-y:auto}
 .empty{padding:20px;text-align:center;color:var(--f3s-muted);font-size:14px;line-height:1.6;border:1px dashed var(--f3s-line);border-radius:14px}.toast{position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);border:1px solid var(--f3s-line);border-radius:14px;background:var(--f3s-surface);padding:12px 16px;box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:13px}
 @media(max-width:600px){.pin{height:26px;min-width:26px;padding:0 4px;transform:translate(-13px,-50%);font-size:11px}.pin ha-icon{width:16px;height:16px}.pin:before{inset:-9px}}
 `;
@@ -118,6 +123,7 @@ export class Floor3dSnapshotCard extends HTMLElement {
     const ids = rooms.map((r) => r.id);
     if (new Set(ids).size !== ids.length) throw new Error("Room ids must be unique");
     this._config = { guest_mode: true, ...config, rooms };
+    if (!this._tab || !(Array.isArray(config.tabs) ? config.tabs : Object.keys(TABS)).includes(this._tab)) this._tab = TABS[config.default_tab] ? config.default_tab : undefined;
     if (!ids.includes(this._room)) this._room = ids.includes(config.default_room) ? config.default_room : ids[0];
     // A set height (say 100dvh for a full-screen panel view) is the card's own: the map fits what
     // is left under the title and the controls scroll inside, with no styling add-on involved.
@@ -236,21 +242,62 @@ export class Floor3dSnapshotCard extends HTMLElement {
     }
     const snap = this._snap();
     const room = this._room_() || rooms[0];
+    const tabs = this._tabs(), tab = tabs.includes(this._tab) ? this._tab : tabs[0] || "property";
+    const tabBar = tabs.length > 1 ? `<div class="tabs" role="tablist" aria-label="View">${tabs.map((t) => `<button class="tab" role="tab" data-action="tab" data-tab="${t}" data-focus="tab-${t}" aria-selected="${t === tab}">${icon(TABS[t][1])}${esc(TABS[t][0])}</button>`).join("")}</div>` : "";
+    const toast = this._toast ? `<div class="toast" role="status">${esc(this._toast)}</div>` : "";
+    if (tab === "rooms") {
+      this._card.innerHTML = `${this._header(tab)}${tabBar}<div class="layout">${this._roomsGrid(room)}${this._panel(room)}</div>${toast}`;
+      if (focus) this.shadowRoot.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+      if (this._scrollPanel) { this._scrollPanel = false; this._card.querySelector(".panel:not(.rpanel)")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      return;
+    }
+    if (tab === "comfort") {
+      this._card.innerHTML = `${this._header(tab)}${tabBar}${this._comfort()}${toast}`;
+      if (focus) this.shadowRoot.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     // Room buttons: all rooms without a snapshot (or with room_list: always); otherwise only the
     // rooms the map can't show (no floor and no anchor), so every room stays reachable.
     const chipRooms = c.room_list === "always" || (!snap && c.room_list !== "never") ? rooms : snap ? rooms.filter((r) => !Array.isArray(snap.rooms?.[r.id]?.pin)) : [];
     const showChips = chipRooms.length > 0;
-    this._card.innerHTML = `${this._header()}<div class="layout"><div class="mapcol">${snap ? `<div class="map-slot"></div><div class="legend"><span><i class="swatch sel"></i>Selected</span><span><i class="swatch on"></i>On</span><button class="toggle" data-action="labels" data-focus="labels" aria-pressed="${!!this._labels}">${icon("mdi:label-outline")}Labels</button></div>` : ""}${showChips ? `<div class="chips" role="tablist">${chipRooms.map((r) => `<button class="chip" data-action="room" data-room="${esc(r.id)}" data-focus="chip-${esc(r.id)}" aria-pressed="${r.id === room.id}">${icon(r.icon || "mdi:door-open")}${esc(titleCase(r.name || r.id))}</button>`).join("")}</div>` : ""}</div>${this._panel(room)}</div>${this._toast ? `<div class="toast" role="status">${esc(this._toast)}</div>` : ""}`;
+    this._card.innerHTML = `${this._header(tab)}${tabBar}<div class="layout"><div class="mapcol">${snap ? `<div class="map-slot"></div><div class="legend"><span><i class="swatch sel"></i>Selected</span><span><i class="swatch on"></i>On</span><button class="toggle" data-action="labels" data-focus="labels" aria-pressed="${!!this._labels}">${icon("mdi:label-outline")}Labels</button></div>` : ""}${showChips ? `<div class="chips" role="tablist">${chipRooms.map((r) => `<button class="chip" data-action="room" data-room="${esc(r.id)}" data-focus="chip-${esc(r.id)}" aria-pressed="${r.id === room.id}">${icon(r.icon || "mdi:door-open")}${esc(titleCase(r.name || r.id))}</button>`).join("")}</div>` : ""}</div>${this._panel(room)}</div>${toast}`;
     const slot = this._card.querySelector(".map-slot");
     if (slot) { const map = this._ensureMap(snap); slot.style.setProperty("--aspect", map.style.getPropertyValue("--aspect")); slot.appendChild(map); this._updateMap(snap); }
     const chips = this._card.querySelector(".chips"); if (chips) chips.scrollLeft = scrollChips;
     if (focus) this.shadowRoot.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
     if (this._scrollPanel) { this._scrollPanel = false; this._card.querySelector(".panel")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   }
-  _header() {
+  _header(tab = "property") {
     const c = this._config, status = this._status();
     if (!c.title && !c.subtitle && !status) return "";
-    return `<div class="head"><div class="titles">${c.title ? `<h2>${esc(c.title)}</h2>` : ""}${c.subtitle !== "" ? `<p>${esc(c.subtitle ?? (this._snap() ? "Tap a room on the map to see its controls." : ""))}</p>` : ""}</div>${status}</div>`;
+    const hint = tab === "rooms" ? "Choose a room to see its controls." : tab === "comfort" ? "Heating and cooling." : this._snap() ? "Tap a room on the map to see its controls." : "";
+    return `<div class="head"><div class="titles">${c.title ? `<h2>${esc(c.title)}</h2>` : ""}${c.subtitle !== "" ? `<p>${esc(c.subtitle ?? hint)}</p>` : ""}</div>${status}</div>`;
+  }
+
+  // ---- view tabs: Property (map), Rooms (room buttons), Comfort (thermostats) ----
+  /** The tabs shown: none unless `tabs` is set; Comfort only when there is a thermostat to show. */
+  _tabs() {
+    const v = this._config.tabs;
+    if (!v) return [];
+    const want = Array.isArray(v) ? v.filter((t) => TABS[t]) : Object.keys(TABS);
+    return want.filter((t) => t !== "comfort" || this._climates().length);
+  }
+  /** Every thermostat the card shows, once each, with the room it is in. */
+  _climates() {
+    const seen = new Set(), out = [];
+    for (const r of this._config.rooms) for (const e of this._ents(r)) if (domainOf(e.entity) === "climate" && !seen.has(e.entity)) { seen.add(e.entity); out.push([e, r]); }
+    return out;
+  }
+  _roomsGrid(room) {
+    const rooms = this._config.rooms, groups = new Map();
+    for (const r of rooms) { const g = String(r.group || "").trim(); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); }
+    const named = groups.size > 1 || !groups.has("");
+    const btn = (r) => { const n = this._activeCount(r), name = titleCase(r.name || r.id); return `<button class="rbtn" data-action="room" data-room="${esc(r.id)}" data-focus="rb-${esc(r.id)}" aria-pressed="${r.id === room.id}" aria-label="${esc(name)}${n ? `, ${n} on` : ""}">${icon(r.icon || "mdi:door-open")}${n ? `<span class="rcount" aria-hidden="true">${n} on</span>` : ""}<span class="rname">${esc(name)}</span></button>`; };
+    return `<nav class="panel rpanel" aria-label="Choose a room"><h3>Rooms</h3><p>Choose a room to see its controls.</p>${[...groups].map(([g, rs]) => `<div class="rgroup">${named ? `<div class="glabel">${esc(g || "Other")}</div>` : ""}<div class="rgrid">${rs.map(btn).join("")}</div></div>`).join("")}</nav>`;
+  }
+  _comfort() {
+    const list = this._climates();
+    return `<section class="panel comfort" aria-labelledby="f3s-comfort"><div class="roomhead"><div class="roomicon">${icon("mdi:thermostat")}</div><div><h3 id="f3s-comfort">Comfort</h3><p>${list.length === 1 ? "1 thermostat" : `${list.length} thermostats`}</p></div></div><div class="tiles">${list.map(([e]) => this._tile(e, {})).join("")}</div></section>`;
   }
 
   // ---- header status: indoor temperature, weather, date and time --------------
@@ -272,7 +319,7 @@ export class Floor3dSnapshotCard extends HTMLElement {
       }
     }
     // the guest-mode switch, for administrators only: guests never see or reach it
-    if (c.guest_mode_entity && this._hass?.user?.is_admin && available(this._s(c.guest_mode_entity))) {
+    if (c.guest_mode_entity && c.guest_toggle !== false && this._hass?.user?.is_admin && available(this._s(c.guest_mode_entity))) {
       const on = this._guest();
       parts.push(`<button class="schip guest" data-action="guest-toggle" data-focus="s-guest" aria-pressed="${on}" title="Guest mode (${esc(c.guest_mode_entity)}); only administrators see this">${icon(on ? "mdi:account-lock-outline" : "mdi:account-lock-open-outline")}<span>Guest mode ${on ? "on" : "off"}</span></button>`);
     }
@@ -307,9 +354,9 @@ export class Floor3dSnapshotCard extends HTMLElement {
     return `<section class="panel" aria-labelledby="f3s-room"><div class="roomhead"><div class="roomicon">${icon(room.icon || "mdi:door-open")}</div><div><h3 id="f3s-room">${esc(titleCase(room.name || room.id))}</h3><p>${esc(room.description || (active ? `${active} on` : ents.length ? "Everything is off" : "Nothing to control here"))}</p></div></div><div class="tiles">${ents.map((e) => this._tile(e)).join("")}</div>${offable.length ? `<div class="foot"><button class="quiet" data-action="room-off" data-focus="room-off" ${offable.some((e) => isOn(this._s(e.entity))) ? "" : "disabled"}>${icon("mdi:power")}All off in this room</button><span class="hint">Shows each device's current state.</span></div>` : ""}</section>`;
   }
 
-  _tile(e) {
+  _tile(e, room = this._room_()) {
     const id = e.entity, s = this._s(id), d = domainOf(id), a = s?.attributes || {}, g = this._guest();
-    const name = esc(this._name(e)), ic = icon(this._icon(e));
+    const name = esc(this._name(e, room)), ic = icon(this._icon(e));
     const busy = this._busy.has(id) || this._seq.has(id) || (!!e.top_entity && (this._busy.has(e.top_entity) || this._seq.has(e.top_entity)));
     const dis = !available(s) || busy ? "disabled" : "";
     // a dimmer is the light behind a switch: the switch powers it, the light sets the brightness
@@ -728,9 +775,10 @@ export class Floor3dSnapshotCard extends HTMLElement {
     const b = ev.target.closest("button[data-action]"); if (!b || b.disabled) return;
     const { action, entity: id, room } = b.dataset, s = this._s(id), d = domainOf(id), g = this._guest();
     if (action === "room") { if (this._room_(room)) this._select(room); return; }
+    if (action === "tab") { if (TABS[b.dataset.tab]) { this._tab = b.dataset.tab; this._request(); } return; }
     if (action === "guest-toggle") {
       const gid = this._config.guest_mode_entity;
-      if (!gid || !this._hass?.user?.is_admin) return;
+      if (!gid || this._config.guest_toggle === false || !this._hass?.user?.is_admin) return;
       this._hass.callService(domainOf(gid) === "switch" ? "switch" : "input_boolean", "toggle", { entity_id: gid }).catch(() => this._showToast("Couldn't change guest mode."));
       return;
     }

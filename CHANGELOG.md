@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 — 2026-12-19
+
+- **Tabs.** New `tabs` (*Display → Property / Rooms / Comfort tabs*, off by default) puts a tab bar under the title. *Property* is the map with the room's controls. *Rooms* lists every room as a button, with how many lights are on, beside that room's controls; an optional per-room `group` sorts them under headings. *Comfort* shows every thermostat on the card together, and appears only when there is one. `tabs` can also be a list of the tabs to show; `default_tab` picks the first one.
+- **Guest mode chip.** New `guest_toggle` (*Display → Show the Guest mode chip*, on by default). Set it to false to hide the chip from administrators too, for example on a wall tablet signed in as an administrator. Guest mode still follows `guest_mode_entity`.
+
 ## 0.13.3 — 2026-12-01
 
 - Desktop full-height side-by-side layouts: the legend and Labels button now follow the map immediately instead of staying at the bottom of the viewport. The map still shrinks to fit short windows and reserves space for the legend and room chips. Touch-only tablet layouts are unchanged.
